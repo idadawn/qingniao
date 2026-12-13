@@ -3,7 +3,7 @@
     "message": "Qingniao - Bookmark Sync"
   },
   "extensionDescription": {
-    "message": "Two-way sync between your browser bookmarks and a Lark (Feishu) spreadsheet."
+    "message": "Sync bookmarks with your own Feishu Base. Check changes and restore bookmarks with their folders in another browser."
   },
   "extTitle": {
     "message": "Qingniao - Bookmark Sync"
@@ -12,7 +12,7 @@
     "message": "Not connected to Feishu"
   },
   "popupNotConnectedDesc": {
-    "message": "Please configure Feishu account and spreadsheet in settings"
+    "message": "Connect a Feishu Base in Settings to sync your bookmarks."
   },
   "popupGoToSettings": {
     "message": "Go to Settings"
@@ -31,9 +31,6 @@
   },
   "popupNeverSynced": {
     "message": "Never synced"
-  },
-  "popupSyncing": {
-    "message": "Syncing..."
   },
   "popupSyncingBookmarks": {
     "message": "Syncing bookmarks..."
@@ -59,159 +56,6 @@
   "popupSettingsTitle": {
     "message": "Settings"
   },
-  "optionsTitle": {
-    "message": "Qingniao Settings"
-  },
-  "optionsSubtitle": {
-    "message": "Configure Feishu account and sync rules"
-  },
-  "optionsFeishuConfig": {
-    "message": "Feishu Configuration"
-  },
-  "optionsStep1": {
-    "message": "Step 1: Fill in Feishu app credentials"
-  },
-  "optionsStep1Desc": {
-    "message": "→ Go to Open Platform"
-  },
-  "optionsAppId": {
-    "message": "App ID"
-  },
-  "optionsAppIdPlaceholder": {
-    "message": "cli_xxxxxxxxxxxxxxxx"
-  },
-  "optionsAppSecret": {
-    "message": "App Secret"
-  },
-  "optionsAppSecretPlaceholder": {
-    "message": "••••••••••••••••"
-  },
-  "optionsRedirectUrl": {
-    "message": "Redirect URL"
-  },
-  "optionsRedirectUrlHint": {
-    "message": "Add this URL to Feishu Open Platform → Security → Redirect URL:"
-  },
-  "optionsStep2": {
-    "message": "Step 2: Connect Feishu account"
-  },
-  "optionsNotConnected": {
-    "message": "Not connected"
-  },
-  "optionsConnected": {
-    "message": "Connected"
-  },
-  "optionsConnectFeishu": {
-    "message": "Connect Feishu Account"
-  },
-  "optionsAuthExpiresHint": {
-    "message": "Authorization expires in 30 days, click to reconnect when expired."
-  },
-  "optionsStep3": {
-    "message": "Step 3: Configure spreadsheet"
-  },
-  "optionsSpreadsheetUrl": {
-    "message": "Spreadsheet URL"
-  },
-  "optionsSpreadsheetUrlPlaceholder": {
-    "message": "https://xxx.feishu.cn/base/xxxxxx?table=tblxxxxxx"
-  },
-  "optionsCreateSpreadsheet": {
-    "message": "→ Create new spreadsheet"
-  },
-  "optionsSpreadsheetUrlHint": {
-    "message": "Create a spreadsheet first, then paste the URL."
-  },
-  "optionsConfiguredSpreadsheet": {
-    "message": "Configured Spreadsheet"
-  },
-  "optionsEdit": {
-    "message": "Edit"
-  },
-  "optionsVerifyConnection": {
-    "message": "Verify Connection"
-  },
-  "optionsFieldGuide": {
-    "message": "View Spreadsheet Field Guide"
-  },
-  "optionsFieldGuideDesc": {
-    "message": "Fields are auto-created when verifying. If failed, create manually:"
-  },
-  "optionsFieldName": {
-    "message": "Field Name"
-  },
-  "optionsFieldType": {
-    "message": "Type"
-  },
-  "optionsFieldTitle": {
-    "message": "Title"
-  },
-  "optionsFieldUrl": {
-    "message": "URL"
-  },
-  "optionsFieldFolderPath": {
-    "message": "Folder Path"
-  },
-  "optionsFieldCreatedAt": {
-    "message": "Created At"
-  },
-  "optionsFieldLastModified": {
-    "message": "Last Modified"
-  },
-  "optionsFieldSourceBrowser": {
-    "message": "Source Browser"
-  },
-  "optionsFieldBrowserId": {
-    "message": "Browser ID"
-  },
-  "optionsFieldSyncStatus": {
-    "message": "Sync Status"
-  },
-  "optionsFieldTypeText": {
-    "message": "Text"
-  },
-  "optionsFieldTypeHyperlink": {
-    "message": "Hyperlink"
-  },
-  "optionsFieldTypeNumber": {
-    "message": "Number"
-  },
-  "optionsFieldTypeSelect": {
-    "message": "Select"
-  },
-  "optionsSyncSettings": {
-    "message": "Sync Settings"
-  },
-  "optionsConflictStrategy": {
-    "message": "Conflict Resolution"
-  },
-  "optionsNewerWins": {
-    "message": "Use newer version (recommended)"
-  },
-  "optionsLocalWins": {
-    "message": "Always use local bookmarks"
-  },
-  "optionsFeishuWins": {
-    "message": "Always use Feishu spreadsheet"
-  },
-  "optionsDangerousOps": {
-    "message": "Dangerous Operations"
-  },
-  "optionsDangerousOpsDesc": {
-    "message": "These actions cannot be undone. Please proceed with caution."
-  },
-  "optionsResetAndSync": {
-    "message": "Clear spreadsheet and full sync"
-  },
-  "optionsSaveSettings": {
-    "message": "Save Settings"
-  },
-  "optionsSaving": {
-    "message": "Saving..."
-  },
-  "optionsSaved": {
-    "message": "Saved"
-  },
   "notifySyncCompleteTitle": {
     "message": "Qingniao - Sync Complete"
   },
@@ -227,15 +71,6 @@
   "popupLastSync": {
     "message": "Last sync: $1"
   },
-  "popupSyncStartFailed": {
-    "message": "Failed to start sync"
-  },
-  "popupUnknownError": {
-    "message": "Unknown error, please check Feishu settings"
-  },
-  "popupSyncTimeout": {
-    "message": "Sync timeout, please check result later"
-  },
   "timeJustNow": {
     "message": "Just now"
   },
@@ -248,76 +83,166 @@
   "timeDate": {
     "message": "$1"
   },
-  "optionsConnectedWithExpiry": {
-    "message": "✓ Connected (expires $1)"
+  "popupTitle": {
+    "message": "Qingniao"
   },
-  "optionsAuthFillRequired": {
-    "message": "Please fill in App ID and App Secret"
+  "optionsTitle": {
+    "message": "Qingniao Settings"
   },
-  "optionsAuthConnecting": {
-    "message": "Connecting..."
+  "optionsFeishuConfig": {
+    "message": "Connect a Feishu Base"
   },
-  "optionsAuthWaiting": {
-    "message": "Waiting for authorization..."
+  "optionsSubtitle": {
+    "message": "Use a dedicated bookmark table. Qingniao sets up the title column and adds missing fields."
   },
-  "optionsAuthDenied": {
-    "message": "Authorization denied: $1"
+  "optionsDisclosure": {
+    "message": "Once connected, Qingniao automatically sends bookmark changes, including titles, URLs and folders, to the selected Feishu table. Credentials are stored locally and sent only to Feishu."
   },
-  "optionsAuthNoCode": {
-    "message": "No authorization code received"
+  "optionsHelp": {
+    "message": "User guide"
   },
-  "optionsAuthGettingToken": {
-    "message": "Getting token..."
+  "optionsPrivacy": {
+    "message": "Privacy"
   },
-  "optionsVerifying": {
-    "message": "Verifying connection..."
+  "optionsSpreadsheetUrl": {
+    "message": "Base link"
   },
-  "optionsUrlRequired": {
-    "message": "Please enter spreadsheet URL"
+  "optionsCreateSpreadsheet": {
+    "message": "New Base ↗"
   },
-  "optionsCheckingPermission": {
-    "message": "Checking spreadsheet access..."
+  "optionsPersonalToken": {
+    "message": "Personal Base token"
   },
-  "optionsCheckingFields": {
-    "message": "Checking fields and cleaning sample data..."
+  "optionsTokenHelp": {
+    "message": "In the top right of your Base, open Plugins → Custom plugins → Get token. Enable the token, save, then copy it here."
   },
-  "optionsRemovedEmpty": {
-    "message": "Removed $1 sample records"
+  "optionsOpenPlatform": {
+    "message": "Feishu Open Platform ↗"
   },
-  "optionsPrimaryRenamed": {
-    "message": "Renamed first column to 'Title'"
+  "optionsRedirectUrlHint": {
+    "message": "Enable bitable:app and add this redirect URL in the app’s security settings."
   },
-  "optionsFieldsCreated": {
-    "message": "Auto-created $1 fields"
+  "optionsCopy": {
+    "message": "Copy"
   },
-  "optionsAllFieldsReady": {
-    "message": "All fields are ready"
+  "optionsCopied": {
+    "message": "Copied"
   },
-  "optionsFieldsNeedManual": {
-    "message": "Fields need manual creation: $1"
+  "optionsManualCopy": {
+    "message": "Copy the selected URL manually."
   },
-  "optionsConnectPartialSuccess": {
-    "message": "Connected, but some fields need manual creation"
+  "optionsConnect": {
+    "message": "Connect and save"
   },
-  "optionsConnectSuccess": {
-    "message": "Connection successful"
+  "optionsAuthorize": {
+    "message": "Authorize and connect"
   },
-  "optionsConnectFailed": {
-    "message": "Connection failed"
+  "optionsCancel": {
+    "message": "Cancel"
   },
-  "optionsFillRequired": {
-    "message": "Please fill in all required fields"
+  "optionsUseOAuth": {
+    "message": "Use a custom Feishu app instead"
+  },
+  "optionsUseToken": {
+    "message": "Use a personal Base token instead"
+  },
+  "optionsEdit": {
+    "message": "Edit connection"
+  },
+  "optionsReady": {
+    "message": "Bookmark changes go to Feishu automatically. Select Review changes to compare both sides without making changes. Sync Now adds missing bookmarks."
+  },
+  "optionsPreview": {
+    "message": "Review changes"
+  },
+  "optionsPreviewing": {
+    "message": "Comparing bookmarks…"
+  },
+  "optionsPreviewResult": {
+    "message": "$1 local bookmarks and $2 active Feishu records. No changes made. Imports $3, uploads $4, path fixes $5, other updates $6."
+  },
+  "optionsCopies": {
+    "message": "Extra copies with the same folder, title and URL will be kept. Local $1, Feishu $2."
+  },
+  "optionsEdits": {
+    "message": "Other updates affect titles ($1), URLs ($2) and folders ($3)."
+  },
+  "optionsRepairTitle": {
+    "message": "Organize the bookmarks bar"
+  },
+  "optionsRepairHelp": {
+    "message": "If an earlier sync created this folder, you can move its contents back to the bookmarks bar. Leave folders you created in place."
+  },
+  "optionsFolderCount": {
+    "message": "$1 · $2 item(s)"
+  },
+  "optionsFolderChanged": {
+    "message": "The folder has changed. Review it and try again."
+  },
+  "optionsMoveBack": {
+    "message": "Move to bookmarks bar"
+  },
+  "optionsRepairConfirm": {
+    "message": "Move all $2 item(s) from “$1” to the bookmarks bar and remove the empty outer folder? Bookmarks and subfolders with matching names will be kept."
+  },
+  "optionsRepairDone": {
+    "message": "Moved to the bookmarks bar."
+  },
+  "optionsAdvanced": {
+    "message": "Advanced"
+  },
+  "optionsTableChanged": {
+    "message": "Your connected table has changed. Reload Settings and check the table."
+  },
+  "optionsDangerousOpsDesc": {
+    "message": "This deletes every row in the Feishu table and uploads local bookmarks. You can organize the bar without resetting the table."
+  },
+  "optionsResetAndSync": {
+    "message": "Clear table and upload again"
   },
   "optionsResetConfirm": {
-    "message": "This will clear all bookmarks in Feishu spreadsheet and re-import from browser.\n\nContinue?"
-  },
-  "optionsResetting": {
-    "message": "Executing..."
+    "message": "Delete all rows from the Feishu table and upload local bookmarks again? This cannot be undone."
   },
   "optionsResetSuccess": {
-    "message": "Full sync complete! Imported $1 bookmarks."
+    "message": "Uploaded $1 bookmarks."
   },
-  "optionsResetFailed": {
-    "message": "Operation failed: $1"
+  "optionsAuthFillRequired": {
+    "message": "Enter an App ID and App Secret."
+  },
+  "optionsAuthWaiting": {
+    "message": "Waiting for Feishu authorization…"
+  },
+  "optionsAuthNoCode": {
+    "message": "Authorization did not complete. Check your redirect URL and try again."
+  },
+  "optionsVerifying": {
+    "message": "Checking permissions and table fields…"
+  },
+  "optionsInvalidToken": {
+    "message": "Check that the token belongs to this Base and has been enabled and saved."
+  },
+  "optionsInvalidUrl": {
+    "message": "Paste a Feishu Base link containing /base/. Wiki links with /wiki/ are not supported."
+  },
+  "optionsPermissionDenied": {
+    "message": "Allow access to base-api.feishu.cn when connecting, or use a custom app."
+  },
+  "optionsNoTable": {
+    "message": "Create a table in this Base first."
+  },
+  "optionsWrongFieldType": {
+    "message": "The column “$1” has an incompatible type. Use a dedicated or empty table."
+  },
+  "optionsReconnect": {
+    "message": "Reconnect your Feishu app in Qingniao Settings."
+  },
+  "feishuRequestFailed": {
+    "message": "Feishu request failed ($1) $2"
+  },
+  "feishuNetworkError": {
+    "message": "Could not read the Feishu response. Check your connection and try again."
+  },
+  "noWritableFolder": {
+    "message": "No writable bookmarks bar was found."
   }
 }

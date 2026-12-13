@@ -1,10 +1,12 @@
 {
   "name": "qingniao",
-  "version": "1.0.1",
-  "description": "青鸟 - 浏览器书签与飞书多维表格双向同步扩展",
+  "version": "1.1.0",
+  "description": "青鸟 - 在浏览器与飞书多维表格之间同步书签和文件夹路径",
+  "type": "module",
   "scripts": {
-    "build": "echo 'Build script to be implemented'",
-    "pack": "zip -r qingniao-extension.zip src/"
+    "test": "node --test",
+    "build": "python3 scripts/package_extension.py",
+    "pack": "npm run build"
   },
   "author": "",
   "license": "MIT"

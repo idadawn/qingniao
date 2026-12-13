@@ -5,7 +5,8 @@
 
 import { initI18n, t } from '../utils/i18n.js';
 import { getAllBookmarks } from '../utils/bookmarks.js';
-import { getValidUserToken, parseFeishuTableUrl, listRecords } from '../utils/feishu.js';
+import { getConfig, isConfigured, openTable } from '../utils/feishu.js';
+import { isBookmarkRecord, requestSync } from '../utils/sync.js';
 
 // ─── 视图管理 ─────────────────────────────────────────────────────────────────
 
@@ -28,40 +29,22 @@ async function init() {
   // 初始化 i18n
   initI18n();
 
-  const config = await chrome.storage.local.get([
-    'appId', 'appSecret', 'tableUrl', 'lastSyncTime', 'refreshToken',
-    'syncStatus', 'syncResult', 'syncError'
-  ]);
-
-  if (!config.appId || !config.appSecret || !config.tableUrl || !config.refreshToken) {
+  const config = await getConfig();
+  const state = await chrome.storage.local.get(['lastSyncTime', 'syncStatus', 'syncResult', 'syncError']);
+  if (!isConfigured(config)) {
     showView('disconnected');
     return;
   }
 
-  // 检查是否有同步状态需要显示
-  if (config.syncStatus === 'syncing') {
-    showView('syncing');
-    // 清理状态，下次打开就不会再显示 syncing
-    await chrome.storage.local.remove(['syncStatus']);
-    return;
-  }
-  
-  if (config.syncStatus === 'completed' && config.syncResult) {
-    // 显示上次同步结果
-    document.getElementById('done-added').textContent = 
-      t('popupAddedX', config.syncResult.added.toString());
-    document.getElementById('done-updated').textContent = 
-      t('popupUpdatedX', config.syncResult.updated.toString());
-    showView('done');
-    // 清理状态
+  if (state.syncStatus === 'syncing') return sync('WAIT_FOR_SYNC');
+  if (state.syncStatus === 'completed' && state.syncResult) {
+    showResults(state.syncResult);
     await chrome.storage.local.remove(['syncStatus', 'syncResult']);
     return;
   }
-  
-  if (config.syncStatus === 'error' && config.syncError) {
-    document.getElementById('error-msg').textContent = config.syncError;
+  if (state.syncStatus === 'error' && state.syncError) {
+    document.getElementById('error-msg').textContent = state.syncError;
     showView('error');
-    // 清理状态
     await chrome.storage.local.remove(['syncStatus', 'syncError']);
     return;
   }
@@ -80,17 +63,16 @@ async function init() {
   }
 
   try {
-    const token = await getValidUserToken();
-    const { appToken, tableId } = parseFeishuTableUrl(config.tableUrl);
-    const records = await listRecords(token, appToken, tableId);
-    feishuCountEl.textContent = records.length;
+    const table = await openTable(config);
+    const records = await table.listRecords();
+    feishuCountEl.textContent = records.filter(isBookmarkRecord).length;
   } catch {
     feishuCountEl.textContent = '—';
   }
 
   // 显示上次同步时间
-  if (config.lastSyncTime) {
-    const date = new Date(config.lastSyncTime);
+  if (state.lastSyncTime) {
+    const date = new Date(state.lastSyncTime);
     document.getElementById('last-sync-time').textContent =
       t('popupLastSync', formatTime(date));
   }
@@ -107,77 +89,25 @@ document.getElementById('btn-settings').addEventListener('click', () => {
   chrome.runtime.openOptionsPage();
 });
 
-// 立即同步 - 在 popup 中执行，显示进度
-document.getElementById('btn-sync').addEventListener('click', async () => {
-  showView('syncing');
-  try {
-    // 发送消息给 background 执行同步
-    const response = await chrome.runtime.sendMessage({ type: 'SYNC_BOOKMARKS' });
-    
-    if (!response || !response.started) {
-      throw new Error(t('popupSyncStartFailed'));
-    }
-    
-    // 等待同步完成，轮询检查状态
-    const checkResult = await waitForSyncComplete(30000); // 最多等待30秒
-    
-    if (checkResult.success) {
-      document.getElementById('done-added').textContent = 
-        t('popupAddedX', checkResult.result.added.toString());
-      document.getElementById('done-updated').textContent = 
-        t('popupUpdatedX', checkResult.result.updated.toString());
-      showView('done');
-    } else {
-      document.getElementById('error-msg').textContent = checkResult.error || t('popupSyncFailed');
-      showView('error');
-    }
-  } catch (err) {
-    document.getElementById('error-msg').textContent = err.message || t('popupUnknownError');
-    showView('error');
-  }
-});
-
-/**
- * 轮询等待同步完成
- */
-async function waitForSyncComplete(timeoutMs) {
-  const startTime = Date.now();
-  const checkInterval = 500; // 每500ms检查一次
-  
-  while (Date.now() - startTime < timeoutMs) {
-    const { syncStatus, syncResult, syncError } = await chrome.storage.local.get([
-      'syncStatus', 'syncResult', 'syncError'
-    ]);
-    
-    if (syncStatus === 'completed' && syncResult) {
-      // 清理状态
-      await chrome.storage.local.remove(['syncStatus', 'syncResult']);
-      return { success: true, result: syncResult };
-    }
-    
-    if (syncStatus === 'error') {
-      // 清理状态
-      await chrome.storage.local.remove(['syncStatus', 'syncError']);
-      return { success: false, error: syncError };
-    }
-    
-    // 继续等待
-    await new Promise(resolve => setTimeout(resolve, checkInterval));
-  }
-  
-  // 超时
-  return { success: false, error: t('popupSyncTimeout') };
+function showResults(result) {
+  document.getElementById('done-added').textContent = t('popupAddedX', String(result.added));
+  document.getElementById('done-updated').textContent = t('popupUpdatedX', String(result.updated));
+  showView('done');
 }
 
-// 返回
-document.getElementById('btn-back').addEventListener('click', () => {
-  init();
-});
+async function sync(type) {
+  showView('syncing');
+  try {
+    showResults(await requestSync(type));
+  } catch (error) {
+    document.getElementById('error-msg').textContent = error.message;
+    showView('error');
+  }
+}
 
-// 重试
-document.getElementById('btn-retry').addEventListener('click', () => {
-  init();
-});
+document.getElementById('btn-sync').addEventListener('click', () => sync());
+document.getElementById('btn-back').addEventListener('click', init);
+document.getElementById('btn-retry').addEventListener('click', () => sync());
 
 // ─── 工具函数 ─────────────────────────────────────────────────────────────────
 

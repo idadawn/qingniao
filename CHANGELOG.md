@@ -2,6 +2,31 @@
 
 所有版本的更新内容记录。
 
+## [1.1.0] - 2026-12-14
+
+### 书签回到原来的位置
+
+- 恢复书签时自动识别旧路径中的 `Bookmarks bar`、`Favorites bar`、`书签栏` 等根目录名。原来直接放在书签栏的链接仍放在书签栏，子文件夹层级保持不变。
+- 已经出现额外目录的用户可打开「设置 → 整理书签栏」，核对名称和数量后点「移回书签栏」。每次整理一层，只移除已搬空的外层目录。同名项全部保留。
+
+### 更简单的连接与同步
+
+- 填写飞书多维表格链接和表格授权码即可连接。首次使用时按需申请 `base-api.feishu.cn` 访问权限。已配置的自建应用 OAuth 可继续使用。
+- 在「预览同步」中先查看导入、上传、路径修正、其他更新和重复副本的数量。预览不改动书签或表格。确认后再点「立即同步」。
+- 修复跨设备导入回写、旧版多份相同书签被重复上传、网址格式变化引起重复更新的问题。移动或重命名文件夹时，同步更新子书签的路径。
+
+### 升级提示
+
+建议所有设备都更新后再同步。验证连接会设置标题列并补齐缺少的字段，请使用书签专用表。普通同步保留已有副本和无关行，跳过标记为「已删除」的记录。整理旧目录无需使用「清空并重新上传」。
+
+### English
+
+Qingniao 1.1.0 restores bookmarks directly to the bookmarks bar and preserves subfolders. To repair a folder created by an older version, open Settings, check the folder name and count, then select **Move to bookmarks bar**. Existing copies are kept.
+
+Connect with a Feishu Base link and a personal Base token, or keep your existing OAuth connection. **Review changes** shows proposed changes without writing to either side. Update all devices before syncing. You do not need to clear your table.
+
+[使用指南](https://idadawn.github.io/qingniao/) · [User guide](https://idadawn.github.io/qingniao/docs/guide-en.html) · [隐私说明 / Privacy](https://idadawn.github.io/qingniao/docs/privacy-policy.html)
+
 ## [1.0.1] - 2026-03-25
 
 ### 🌍 国际化（i18n）

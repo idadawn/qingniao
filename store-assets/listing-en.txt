@@ -1,0 +1,21 @@
+Qingniao syncs your browser bookmarks with your own Feishu Base. When you switch computers or browsers, connect the same table to restore missing bookmarks. Links on the bookmarks bar return directly to the bar, and nested folders keep their structure.
+
+Connect with two fields
+
+1. Open a dedicated bookmark table you can edit in Feishu. Select the table and copy the address containing /base/.
+2. Open Plugins (the puzzle icon) in the top right of the Base. Choose Custom plugins, then Get token. Enable the personal Base token, confirm and copy it. Keep the token private.
+3. In Qingniao Settings, paste the Base link and personal Base token. Select Connect and save. Allow access to base-api.feishu.cn when prompted. Qingniao checks the table and sets up missing fields.
+
+The personal token method requires no custom app. If you already use a custom Feishu app, you can keep your existing OAuth connection.
+
+Check changes before syncing
+
+Select Review changes in Settings to see planned imports, uploads, path fixes and other updates without changing your bookmarks or table. Select Sync Now to add missing bookmarks on both sides. Once connected, Qingniao automatically sends local additions, edits, moves and deletions to Feishu. On another device, select Sync Now to bring in new bookmarks.
+
+Upgrading from an older version
+
+If an earlier sync created an extra Bookmarks bar or Favorites bar folder, open Organize the bookmarks bar. Check the folder name and item count, then select Move to bookmarks bar. This removes one empty outer folder after moving its contents. Leave folders you created yourself in place. Existing copies are kept. You do not need to clear your table.
+
+Data and privacy
+
+Qingniao sends bookmark titles, URLs, folders, timestamps, source browser, bookmark IDs and sync status to the Feishu table you select. Deleting a local bookmark marks its linked row as deleted. Credentials are stored locally and sent only to Feishu. Only share the table with people who should see your bookmarks. Qingniao has no advertising or behavioral tracking.

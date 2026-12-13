@@ -18,6 +18,7 @@ export function t(key, ...substitutions) {
  * 自动替换所有带有 data-i18n 属性的元素
  */
 export function initI18n() {
+  document.documentElement.lang = chrome.i18n.getMessage('@@ui_locale').startsWith('en') ? 'en' : 'zh-CN';
   // 替换文本内容
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');

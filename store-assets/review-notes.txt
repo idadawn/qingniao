@@ -1,0 +1,8 @@
+Qingniao 1.1.0 syncs bookmarks with a Feishu Base chosen by the user. The default setup now has two fields. No separate Qingniao account or custom app is required.
+
+1. Use a fresh browser profile with a few sample bookmarks. Open the extension and go to Settings. Verify that Base link and Personal Base token are the only required fields.
+2. Use a Feishu account with edit access to an empty test Base. Select a dedicated table and copy its /base/ URL. Open Plugins (插件) > Custom plugins (自定义插件) > Get token (获取授权码). Enable the token (启用授权码), confirm and copy it.
+3. Paste those two values, select Connect and save and grant the optional base-api.feishu.cn permission. This checks the table and creates missing fields. Review changes is read-only. Sync Now adds missing bookmarks. Repeat it to check that no new copies are added.
+4. To test local repair without a Feishu account, create a folder named Bookmarks bar on the bookmarks bar, put a sample link inside and reopen Settings. Select Move to bookmarks bar and confirm. The link moves to the bar and the empty outer folder is removed.
+
+Use only test data. The optional custom app option retains compatibility with existing OAuth users. No remote code is executed.

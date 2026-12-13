@@ -3,7 +3,7 @@
     "message": "青鸟 - 书签同步助手"
   },
   "extensionDescription": {
-    "message": "将浏览器书签与飞书多维表格双向同步，让你的知识永远触手可及。"
+    "message": "将书签同步到自己的飞书多维表格，保留文件夹层级。换浏览器时可先预览，再恢复书签。"
   },
   "extTitle": {
     "message": "青鸟 - 书签同步助手"
@@ -12,7 +12,7 @@
     "message": "尚未连接飞书"
   },
   "popupNotConnectedDesc": {
-    "message": "请先在设置页面配置飞书账号和多维表格"
+    "message": "在设置中连接飞书多维表格，即可同步书签。"
   },
   "popupGoToSettings": {
     "message": "前往设置"
@@ -31,9 +31,6 @@
   },
   "popupNeverSynced": {
     "message": "从未同步"
-  },
-  "popupSyncing": {
-    "message": "正在同步..."
   },
   "popupSyncingBookmarks": {
     "message": "正在同步书签..."
@@ -59,159 +56,6 @@
   "popupSettingsTitle": {
     "message": "设置"
   },
-  "optionsTitle": {
-    "message": "青鸟设置"
-  },
-  "optionsSubtitle": {
-    "message": "配置飞书账号与同步规则"
-  },
-  "optionsFeishuConfig": {
-    "message": "飞书配置"
-  },
-  "optionsStep1": {
-    "message": "第一步：填写飞书应用凭证"
-  },
-  "optionsStep1Desc": {
-    "message": "→ 前往开放平台"
-  },
-  "optionsAppId": {
-    "message": "App ID"
-  },
-  "optionsAppIdPlaceholder": {
-    "message": "cli_xxxxxxxxxxxxxxxx"
-  },
-  "optionsAppSecret": {
-    "message": "App Secret"
-  },
-  "optionsAppSecretPlaceholder": {
-    "message": "••••••••••••••••"
-  },
-  "optionsRedirectUrl": {
-    "message": "重定向 URL"
-  },
-  "optionsRedirectUrlHint": {
-    "message": "请将以下地址添加到飞书开放平台 → 安全设置 → 重定向 URL："
-  },
-  "optionsStep2": {
-    "message": "第二步：连接飞书账号"
-  },
-  "optionsNotConnected": {
-    "message": "未连接"
-  },
-  "optionsConnected": {
-    "message": "已连接"
-  },
-  "optionsConnectFeishu": {
-    "message": "连接飞书账号"
-  },
-  "optionsAuthExpiresHint": {
-    "message": "授权有效期 30 天，到期后点击按钮重新连接即可。"
-  },
-  "optionsStep3": {
-    "message": "第三步：配置多维表格"
-  },
-  "optionsSpreadsheetUrl": {
-    "message": "多维表格 URL"
-  },
-  "optionsSpreadsheetUrlPlaceholder": {
-    "message": "https://xxx.feishu.cn/base/xxxxxx?table=tblxxxxxx"
-  },
-  "optionsCreateSpreadsheet": {
-    "message": "→ 创建新表格"
-  },
-  "optionsSpreadsheetUrlHint": {
-    "message": "请先在飞书创建一个多维表格，然后粘贴表格 URL。"
-  },
-  "optionsConfiguredSpreadsheet": {
-    "message": "已配置的多维表格"
-  },
-  "optionsEdit": {
-    "message": "修改"
-  },
-  "optionsVerifyConnection": {
-    "message": "验证连接"
-  },
-  "optionsFieldGuide": {
-    "message": "查看多维表格字段说明"
-  },
-  "optionsFieldGuideDesc": {
-    "message": "验证连接时会自动创建所需字段。若自动创建失败，请手动按以下结构创建："
-  },
-  "optionsFieldName": {
-    "message": "字段名"
-  },
-  "optionsFieldType": {
-    "message": "类型"
-  },
-  "optionsFieldTitle": {
-    "message": "标题"
-  },
-  "optionsFieldUrl": {
-    "message": "URL"
-  },
-  "optionsFieldFolderPath": {
-    "message": "文件夹路径"
-  },
-  "optionsFieldCreatedAt": {
-    "message": "创建时间"
-  },
-  "optionsFieldLastModified": {
-    "message": "最后修改时间"
-  },
-  "optionsFieldSourceBrowser": {
-    "message": "来源浏览器"
-  },
-  "optionsFieldBrowserId": {
-    "message": "浏览器内部ID"
-  },
-  "optionsFieldSyncStatus": {
-    "message": "同步状态"
-  },
-  "optionsFieldTypeText": {
-    "message": "文本"
-  },
-  "optionsFieldTypeHyperlink": {
-    "message": "超链接"
-  },
-  "optionsFieldTypeNumber": {
-    "message": "数字"
-  },
-  "optionsFieldTypeSelect": {
-    "message": "单选"
-  },
-  "optionsSyncSettings": {
-    "message": "同步设置"
-  },
-  "optionsConflictStrategy": {
-    "message": "冲突处理策略"
-  },
-  "optionsNewerWins": {
-    "message": "以最后修改时间较新者为准（推荐）"
-  },
-  "optionsLocalWins": {
-    "message": "始终以本地书签为准"
-  },
-  "optionsFeishuWins": {
-    "message": "始终以飞书表格为准"
-  },
-  "optionsDangerousOps": {
-    "message": "危险操作"
-  },
-  "optionsDangerousOpsDesc": {
-    "message": "以下操作不可撤销，请谨慎执行。"
-  },
-  "optionsResetAndSync": {
-    "message": "清空飞书表格并重新全量同步"
-  },
-  "optionsSaveSettings": {
-    "message": "保存设置"
-  },
-  "optionsSaving": {
-    "message": "保存中..."
-  },
-  "optionsSaved": {
-    "message": "已保存"
-  },
   "notifySyncCompleteTitle": {
     "message": "青鸟 - 同步完成"
   },
@@ -227,15 +71,6 @@
   "popupLastSync": {
     "message": "上次同步：$1"
   },
-  "popupSyncStartFailed": {
-    "message": "同步启动失败"
-  },
-  "popupUnknownError": {
-    "message": "未知错误，请检查飞书配置"
-  },
-  "popupSyncTimeout": {
-    "message": "同步超时，请稍后查看结果"
-  },
   "timeJustNow": {
     "message": "刚刚"
   },
@@ -248,76 +83,166 @@
   "timeDate": {
     "message": "$1"
   },
-  "optionsConnectedWithExpiry": {
-    "message": "✓ 已连接（有效期至 $1）"
+  "popupTitle": {
+    "message": "青鸟"
   },
-  "optionsAuthFillRequired": {
-    "message": "请先填写 App ID 和 App Secret"
+  "optionsTitle": {
+    "message": "青鸟设置"
   },
-  "optionsAuthConnecting": {
-    "message": "连接中..."
+  "optionsFeishuConfig": {
+    "message": "连接飞书多维表格"
   },
-  "optionsAuthWaiting": {
-    "message": "等待授权..."
+  "optionsSubtitle": {
+    "message": "请选择书签专用表。青鸟会设置标题列并补齐缺少的字段。"
   },
-  "optionsAuthDenied": {
-    "message": "授权被拒绝: $1"
+  "optionsDisclosure": {
+    "message": "连接后，青鸟会把书签标题、网址、目录等变动自动发送到所选飞书表。凭证保存在本机，仅用于连接飞书。"
   },
-  "optionsAuthNoCode": {
-    "message": "未获取到授权码"
+  "optionsHelp": {
+    "message": "使用指南"
   },
-  "optionsAuthGettingToken": {
-    "message": "正在获取令牌..."
+  "optionsPrivacy": {
+    "message": "隐私说明"
   },
-  "optionsVerifying": {
-    "message": "验证连接中..."
+  "optionsSpreadsheetUrl": {
+    "message": "多维表格链接"
   },
-  "optionsUrlRequired": {
-    "message": "请填写多维表格 URL"
+  "optionsCreateSpreadsheet": {
+    "message": "新建表格 ↗"
   },
-  "optionsCheckingPermission": {
-    "message": "验证表格访问权限..."
+  "optionsPersonalToken": {
+    "message": "表格授权码"
   },
-  "optionsCheckingFields": {
-    "message": "检查字段并清理示例数据..."
+  "optionsTokenHelp": {
+    "message": "在表格右上角打开「插件」→「自定义插件」→「获取授权码」，勾选「启用授权码」并确认，复制后粘贴到这里。"
   },
-  "optionsRemovedEmpty": {
-    "message": "已删除 $1 条示例数据"
+  "optionsOpenPlatform": {
+    "message": "飞书开放平台 ↗"
   },
-  "optionsPrimaryRenamed": {
-    "message": "已将第一列改名为「标题」"
+  "optionsRedirectUrlHint": {
+    "message": "开通 bitable:app 权限，在应用的「安全设置」中添加下方重定向地址。"
   },
-  "optionsFieldsCreated": {
-    "message": "已自动创建 $1 个字段"
+  "optionsCopy": {
+    "message": "复制"
   },
-  "optionsAllFieldsReady": {
-    "message": "所有字段已就绪"
+  "optionsCopied": {
+    "message": "已复制"
   },
-  "optionsFieldsNeedManual": {
-    "message": "以下字段需手动添加：$1"
+  "optionsManualCopy": {
+    "message": "请手动复制选中的地址。"
   },
-  "optionsConnectPartialSuccess": {
-    "message": "连接成功，但部分字段需要手动添加"
+  "optionsConnect": {
+    "message": "连接并保存"
   },
-  "optionsConnectSuccess": {
-    "message": "连接成功"
+  "optionsAuthorize": {
+    "message": "授权并连接"
   },
-  "optionsConnectFailed": {
-    "message": "连接失败"
+  "optionsCancel": {
+    "message": "取消"
   },
-  "optionsFillRequired": {
-    "message": "请填写所有必填项"
+  "optionsUseOAuth": {
+    "message": "改用飞书自建应用"
+  },
+  "optionsUseToken": {
+    "message": "改用表格授权码"
+  },
+  "optionsEdit": {
+    "message": "修改连接"
+  },
+  "optionsReady": {
+    "message": "书签变动会自动推送到飞书。「预览同步」只查看差异，「立即同步」会补齐两端的书签。"
+  },
+  "optionsPreview": {
+    "message": "预览同步"
+  },
+  "optionsPreviewing": {
+    "message": "正在比对两端的书签…"
+  },
+  "optionsPreviewResult": {
+    "message": "本机 $1 条，飞书有效记录 $2 条。预计导入 $3 条，上传 $4 条，仅修正路径 $5 条，其他更新 $6 条。预览未改动书签或表格。"
+  },
+  "optionsCopies": {
+    "message": "目录、标题和网址均相同的额外副本将保留。本机 $1 条，飞书 $2 条。"
+  },
+  "optionsEdits": {
+    "message": "其他更新涉及标题 $1 条、网址 $2 条、目录 $3 条。"
+  },
+  "optionsRepairTitle": {
+    "message": "整理书签栏"
+  },
+  "optionsRepairHelp": {
+    "message": "只需整理旧版同步生成的文件夹。自己创建的同名目录可以保留。"
+  },
+  "optionsFolderCount": {
+    "message": "$1 · $2 项"
+  },
+  "optionsFolderChanged": {
+    "message": "文件夹已变动，请核对后重试。"
+  },
+  "optionsMoveBack": {
+    "message": "移回书签栏"
+  },
+  "optionsRepairConfirm": {
+    "message": "将「$1」中的 $2 项移到书签栏，并移除搬空的外层文件夹？同名书签和子文件夹都会保留。"
+  },
+  "optionsRepairDone": {
+    "message": "已移回书签栏。"
+  },
+  "optionsAdvanced": {
+    "message": "高级操作"
+  },
+  "optionsTableChanged": {
+    "message": "连接的表格已变更，请刷新设置页并核对表格。"
+  },
+  "optionsDangerousOpsDesc": {
+    "message": "将清空飞书数据表中的所有记录，再上传本机书签。整理书签栏无需重置。"
+  },
+  "optionsResetAndSync": {
+    "message": "清空并重新上传"
   },
   "optionsResetConfirm": {
-    "message": "此操作将清空飞书多维表格中的所有书签记录，并重新从浏览器全量导入。\n\n确定要继续吗？"
-  },
-  "optionsResetting": {
-    "message": "正在执行..."
+    "message": "确定清空飞书数据表中的所有记录并重新上传本机书签？此操作不可撤销。"
   },
   "optionsResetSuccess": {
-    "message": "全量同步完成！共导入 $1 条书签。"
+    "message": "已重新上传 $1 条书签。"
   },
-  "optionsResetFailed": {
-    "message": "操作失败：$1"
+  "optionsAuthFillRequired": {
+    "message": "请填写 App ID 和 App Secret。"
+  },
+  "optionsAuthWaiting": {
+    "message": "等待飞书授权…"
+  },
+  "optionsAuthNoCode": {
+    "message": "飞书授权未完成，请检查重定向地址并重试。"
+  },
+  "optionsVerifying": {
+    "message": "正在检查权限和表格字段…"
+  },
+  "optionsInvalidToken": {
+    "message": "请检查授权码是否属于这张表，并确认已启用和保存。"
+  },
+  "optionsInvalidUrl": {
+    "message": "请粘贴含 /base/ 的飞书多维表格链接，暂不支持 /wiki/ 知识库链接。"
+  },
+  "optionsPermissionDenied": {
+    "message": "请在连接时允许访问 base-api.feishu.cn，或改用自建应用。"
+  },
+  "optionsNoTable": {
+    "message": "多维表格里没有数据表，请先创建一张。"
+  },
+  "optionsWrongFieldType": {
+    "message": "「$1」列类型不匹配，请使用书签专用表或更换空表。"
+  },
+  "optionsReconnect": {
+    "message": "请在青鸟设置中重新授权飞书应用。"
+  },
+  "feishuRequestFailed": {
+    "message": "飞书请求失败（$1）$2"
+  },
+  "feishuNetworkError": {
+    "message": "无法读取飞书响应，请检查网络后重试。"
+  },
+  "noWritableFolder": {
+    "message": "未找到可写的书签栏。"
   }
 }
